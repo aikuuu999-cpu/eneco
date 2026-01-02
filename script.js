@@ -483,14 +483,20 @@ document.querySelectorAll('button').forEach(button => {
     });
 });
 
-// Add scroll effect to hero section
+// Add scroll effect to hero slider section
 window.addEventListener('scroll', function() {
-    const hero = document.querySelector('.hero');
-    const scrolled = window.pageYOffset;
-    const rate = scrolled * -0.5;
-    
-    if (scrolled < hero.offsetHeight) {
-        hero.style.transform = `translateY(${rate}px)`;
+    const heroSlider = document.querySelector('.hero-slider');
+    if (heroSlider) {
+        const scrolled = window.pageYOffset;
+        const rate = scrolled * -0.5;
+        
+        if (scrolled < heroSlider.offsetHeight) {
+            // Apply parallax effect to active slide background
+            const activeSlide = heroSlider.querySelector('.slide.active');
+            if (activeSlide) {
+                activeSlide.style.backgroundPosition = `center ${rate}px`;
+            }
+        }
     }
 });
 
@@ -559,6 +565,96 @@ function initHeaderScroll() {
     });
 }
 
+// Hero Slider Functionality
+let currentSlideIndex = 0;
+let slides = [];
+let dots = [];
+let totalSlides = 0;
+let slideInterval;
+
+function showSlide(index) {
+    if (totalSlides === 0) return;
+    
+    // Reset all slides
+    slides.forEach((slide, i) => {
+        slide.classList.remove('active');
+        if (dots[i]) {
+            dots[i].classList.remove('active');
+        }
+    });
+    
+    // Show current slide
+    if (slides[index]) {
+        slides[index].classList.add('active');
+        if (dots[index]) {
+            dots[index].classList.add('active');
+        }
+    }
+    
+    currentSlideIndex = index;
+}
+
+function nextSlide() {
+    if (totalSlides === 0) return;
+    let nextIndex = (currentSlideIndex + 1) % totalSlides;
+    showSlide(nextIndex);
+}
+
+function prevSlide() {
+    if (totalSlides === 0) return;
+    let prevIndex = (currentSlideIndex - 1 + totalSlides) % totalSlides;
+    showSlide(prevIndex);
+}
+
+function changeSlide(direction) {
+    if (direction === 1) {
+        nextSlide();
+    } else {
+        prevSlide();
+    }
+}
+
+function currentSlide(index) {
+    showSlide(index - 1); // Convert to 0-based index
+}
+
+// Auto-play slider
+function startSlider() {
+    stopSlider(); // Clear any existing interval
+    slideInterval = setInterval(() => {
+        nextSlide();
+    }, 5000); // Change slide every 5 seconds
+}
+
+function stopSlider() {
+    if (slideInterval) {
+        clearInterval(slideInterval);
+        slideInterval = null;
+    }
+}
+
+// Pause slider on hover
+function initSliderHover() {
+    const heroSlider = document.querySelector('.hero-slider');
+    if (heroSlider) {
+        heroSlider.addEventListener('mouseenter', stopSlider);
+        heroSlider.addEventListener('mouseleave', startSlider);
+    }
+}
+
+// Initialize slider
+function initSlider() {
+    slides = Array.from(document.querySelectorAll('.slide'));
+    dots = Array.from(document.querySelectorAll('.dot'));
+    totalSlides = slides.length;
+    
+    if (totalSlides > 0) {
+        showSlide(0);
+        startSlider();
+        initSliderHover();
+    }
+}
+
 // Initialize page
 document.addEventListener('DOMContentLoaded', function() {
     // Initialize mobile menu (components уже загружены из components.js)
@@ -566,6 +662,9 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Initialize header scroll effect
     initHeaderScroll();
+    
+    // Initialize slider
+    initSlider();
     
     // Add fade-in animation to sections
     const sections = document.querySelectorAll('section');
@@ -613,4 +712,156 @@ document.addEventListener('DOMContentLoaded', function() {
             observer.observe(section);
         });
     }, 100);
+});
+
+// Scroll to SML catalog section
+function scrollToSML() {
+    const smlSection = document.getElementById('sml-catalog');
+    if (smlSection) {
+        const headerHeight = document.querySelector('.header').offsetHeight;
+        const offsetTop = smlSection.offsetTop - headerHeight - 20;
+        window.scrollTo({
+            top: offsetTop,
+            behavior: 'smooth'
+        });
+    }
+}
+
+// Scroll to Groovelock catalog section
+function scrollToGroovelock() {
+    const groovelockSection = document.getElementById('groovelock-catalog');
+    if (groovelockSection) {
+        const headerHeight = document.querySelector('.header').offsetHeight;
+        const offsetTop = groovelockSection.offsetTop - headerHeight - 20;
+        window.scrollTo({
+            top: offsetTop,
+            behavior: 'smooth'
+        });
+    }
+}
+
+// Scroll to catalog section
+function scrollToCatalog() {
+    const catalogSection = document.getElementById('catalogs');
+    if (catalogSection) {
+        const headerHeight = document.querySelector('.header').offsetHeight;
+        const offsetTop = catalogSection.offsetTop - headerHeight - 20;
+        window.scrollTo({
+            top: offsetTop,
+            behavior: 'smooth'
+        });
+    }
+}
+
+// Request commercial proposal
+function requestCommercialProposal() {
+    downloadCatalog(); // Используем ту же функцию для открытия модального окна контактов
+}
+
+// Catalog button functionality
+function initCatalogButton() {
+    const catalogButton = document.getElementById('catalogButton');
+    const catalogDropdown = document.getElementById('catalogDropdown');
+
+    if (!catalogButton || !catalogDropdown) return;
+
+    // Toggle dropdown on button click
+    catalogButton.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const isActive = catalogDropdown.classList.contains('active');
+        
+        // Close all dropdowns
+        document.querySelectorAll('.catalog-dropdown, .dropdown-menu').forEach(menu => {
+            menu.classList.remove('active');
+        });
+        document.querySelectorAll('.catalog-button-main, .dropdown-toggle').forEach(btn => {
+            btn.classList.remove('active');
+        });
+
+        // Toggle current dropdown
+        if (!isActive) {
+            catalogDropdown.classList.add('active');
+            catalogButton.classList.add('active');
+        }
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.catalog-button-wrapper')) {
+            catalogDropdown.classList.remove('active');
+            catalogButton.classList.remove('active');
+        }
+    });
+
+    // Close dropdown on escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            catalogDropdown.classList.remove('active');
+            catalogButton.classList.remove('active');
+        }
+    });
+
+    // Close dropdown when scrolling
+    let scrollTimeout;
+    window.addEventListener('scroll', function() {
+        if (catalogDropdown.classList.contains('active')) {
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(() => {
+                catalogDropdown.classList.remove('active');
+                catalogButton.classList.remove('active');
+            }, 150);
+        }
+    });
+
+    // Close dropdown when clicking on a link
+    const dropdownLinks = catalogDropdown.querySelectorAll('a');
+    dropdownLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            setTimeout(() => {
+                catalogDropdown.classList.remove('active');
+                catalogButton.classList.remove('active');
+            }, 100);
+        });
+    });
+}
+
+// Legacy dropdown menu functionality (for compatibility)
+function initDropdownMenu() {
+    const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
+
+    dropdownToggles.forEach(toggle => {
+        toggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            const dropdown = this.parentElement;
+            const dropdownMenu = dropdown.querySelector('.dropdown-menu');
+
+            // Close other dropdowns
+            document.querySelectorAll('.dropdown-menu, .catalog-dropdown').forEach(menu => {
+                if (menu !== dropdownMenu && menu !== catalogDropdown) {
+                    menu.classList.remove('active');
+                }
+            });
+            document.querySelectorAll('.catalog-button-main').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Toggle current dropdown
+            dropdownMenu.classList.toggle('active');
+        });
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.dropdown') && !e.target.closest('.catalog-button-wrapper')) {
+            document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                menu.classList.remove('active');
+            });
+        }
+    });
+}
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', function() {
+    initCatalogButton();
+    initDropdownMenu();
 });

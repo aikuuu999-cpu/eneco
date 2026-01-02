@@ -8,16 +8,74 @@ const SiteComponents = {
                 <a href="index.html" class="logo">
                     <img src="logos/logo.png" alt="ENECCO trade house" class="logo-img">
                 </a>
+                
+                <!-- Catalog Button -->
+                <div class="catalog-button-wrapper">
+                    <button class="catalog-button-main" id="catalogButton">
+                        <svg class="catalog-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                        <span>Каталог товаров</span>
+                        <svg class="catalog-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="catalog-dropdown" id="catalogDropdown">
+                        <div class="catalog-dropdown-content">
+                            <div class="dropdown-section">
+                                <span class="dropdown-section-title">SML СИСТЕМА</span>
+                                <ul class="dropdown-submenu">
+                                    <li><a href="index.html#sml-catalog">Все комплектующие SML</a></li>
+                                    <li><a href="sml-pipes.html">Трубы SML</a></li>
+                                    <li><a href="elbows.html">Отводы SML</a></li>
+                                    <li><a href="tees.html">Тройники SML</a></li>
+                                    <li><a href="crosses.html">Крестовины SML</a></li>
+                                    <li><a href="support-rings.html">Опорные кольца SML</a></li>
+                                    <li><a href="support-pipes.html">Опорные трубы SML</a></li>
+                                    <li><a href="revisions.html">Ревизии SML</a></li>
+                                    <li><a href="rect-revisions.html">Ревизии прямоугольные SML</a></li>
+                                    <li><a href="eccentric-reducers.html">Переходники эксцентрические SML</a></li>
+                                    <li><a href="plugs.html">Заглушки SML</a></li>
+                                    <li><a href="flange-adapters.html">Фланцевые переходники SML</a></li>
+                                    <li><a href="siphons.html">Сифоны SML</a></li>
+                                    <li><a href="clamps.html">Хомуты крепежные SML</a></li>
+                                </ul>
+                            </div>
+                            <div class="dropdown-section">
+                                <span class="dropdown-section-title">GROOVELOCK СИСТЕМА</span>
+                                <ul class="dropdown-submenu">
+                                    <li><a href="index.html#groovelock-catalog">Соединители Groovelock</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <nav class="nav">
                     <ul class="nav-list">
-                        <li><a href="index.html#about">О продукции</a></li>
+                        <li><a href="index.html#about">О системах</a></li>
                         <li><a href="index.html#catalogs">Каталоги</a></li>
                         <li><a href="index.html#contact">Контакты</a></li>
                     </ul>
                 </nav>
+                <div class="header-phone-mobile">
+                    <a href="tel:+79089743635" class="phone-link">
+                        <svg class="phone-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                        <span class="phone-text">+7 908 974-36-35</span>
+                    </a>
+                </div>
                 <div class="header-actions">
                     <div class="contact-info">
-                        <a href="tel:+79089743635" class="phone-link">+7 908 974-36-35</a>
+                        <a href="tel:+79089743635" class="phone-link">
+                            <svg class="phone-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                            <span>+7 908 974-36-35</span>
+                        </a>
                     </div>
                     <button class="menu-toggle" id="menuToggle">
                         <span></span>
@@ -39,8 +97,8 @@ const SiteComponents = {
                         <img src="logos/logo.png" alt="ENECCO trade house" class="footer-logo-img">
                     </div>
                     <p class="footer-description">
-                        Профессиональные решения для строительных компаний и дистрибьюторов. 
-                        Трубы и фитинги SML высшего качества.
+                        Профессиональные решения для строительных компаний и дистрибьюторов.
+                        Инженерные системы канализации SML и Groovelock.
                     </p>
                 </div>
                 
@@ -48,7 +106,7 @@ const SiteComponents = {
                     <h4>Продукция</h4>
                     <ul class="footer-links">
                         <li><a href="index.html#catalogs">Каталоги</a></li>
-                        <li><a href="index.html#about">О продукции SML</a></li>
+                        <li><a href="index.html#about">О системах</a></li>
                     </ul>
                 </div>
                 

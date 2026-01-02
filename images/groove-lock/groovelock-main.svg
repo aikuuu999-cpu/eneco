@@ -1,0 +1,49 @@
+<svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0B3D91;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a4ba3;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="metalGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#C0C0C0;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#E0E0E0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#A0A0A0;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="400" height="300" fill="url(#bgGradient)"/>
+
+  <!-- Main connector illustration -->
+  <g transform="translate(200,150)">
+    <!-- Left pipe -->
+    <rect x="-120" y="-15" width="80" height="30" fill="url(#metalGradient)" rx="3"/>
+    <circle cx="-35" cy="0" r="18" fill="url(#metalGradient)" stroke="#333" stroke-width="2"/>
+
+    <!-- Right pipe -->
+    <rect x="40" y="-15" width="80" height="30" fill="url(#metalGradient)" rx="3"/>
+    <circle cx="35" cy="0" r="18" fill="url(#metalGradient)" stroke="#333" stroke-width="2"/>
+
+    <!-- Center connector -->
+    <rect x="-35" y="-25" width="70" height="50" fill="#333" rx="8"/>
+    <rect x="-30" y="-20" width="60" height="40" fill="url(#metalGradient)" rx="6"/>
+
+    <!-- Groove teeth -->
+    <rect x="-25" y="-15" width="50" height="3" fill="#666" rx="1"/>
+    <rect x="-25" y="-8" width="50" height="3" fill="#666" rx="1"/>
+    <rect x="-25" y="-1" width="50" height="3" fill="#666" rx="1"/>
+    <rect x="-25" y="6" width="50" height="3" fill="#666" rx="1"/>
+    <rect x="-25" y="13" width="50" height="3" fill="#666" rx="1"/>
+
+    <!-- Bolts -->
+    <circle cx="-15" cy="-22" r="4" fill="#666"/>
+    <circle cx="15" cy="-22" r="4" fill="#666"/>
+    <circle cx="-15" cy="22" r="4" fill="#666"/>
+    <circle cx="15" cy="22" r="4" fill="#666"/>
+  </g>
+
+  <!-- Text overlay -->
+  <text x="200" y="250" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="24" font-weight="bold">GROOVELOCK</text>
+  <text x="200" y="275" text-anchor="middle" fill="#C0C0C0" font-family="Arial, sans-serif" font-size="14">Быстросборные соединители</text>
+</svg>
+

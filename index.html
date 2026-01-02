@@ -61,12 +61,68 @@
         </div>
         </noscript>
     <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h1 class="hero-title">Трубы и фитинги SML от ЭНЕКО</h1>
-                <p class="hero-subtitle">Профессиональные решения для строительных компаний и дистрибьюторов</p>
-                <button class="cta-button" onclick="downloadCatalog()">Получить каталог</button>
+    <section class="hero-slider">
+        <div class="slider-container">
+            <div class="slide active modern-hero" style="background-image: url('images/hero-background.png');">
+                <div class="slide-overlay"></div>
+                <div class="container">
+                    <div class="slide-content">
+                        <div class="distributor-badge">
+                            <span class="badge-dot"></span>
+                            <span class="badge-text">Официальный дистрибьютор</span>
+                        </div>
+                        <h1 class="hero-title">
+                            <span class="title-line-1">Инженерные системы</span>
+                            <span class="title-line-2">для профессионалов</span>
+                        </h1>
+                        <p class="hero-description">Комплексные поставки труб, фитингов и механических соединений. Работаем со строительными компаниями, проектировщиками и дистрибьюторами по всей России.</p>
+                        <div class="hero-systems-badges">
+                            <div class="system-badge" onclick="scrollToSML()">
+                                <span class="system-badge-name">SML система</span>
+                                <span class="system-badge-desc">Чугунные трубы и фитинги</span>
+                            </div>
+                            <div class="system-badge" onclick="scrollToGroovelock()">
+                                <span class="system-badge-name">Грувлоки</span>
+                                <span class="system-badge-desc">Быстросборные соединители</span>
+                            </div>
+                        </div>
+                        <div class="hero-buttons">
+                            <button class="hero-btn-primary" onclick="scrollToCatalog()">Перейти в каталог →</button>
+                            <button class="hero-btn-secondary" onclick="requestCommercialProposal()">Запросить КП</button>
+                        </div>
+                        <div class="hero-features">
+                            <div class="hero-feature">
+                                <div class="feature-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M14 2V8H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <span class="feature-text">500+ корпоративных клиентов</span>
+                            </div>
+                            <div class="hero-feature">
+                                <div class="feature-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M9 22V12H15V22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <span class="feature-text">Собственные склады</span>
+                            </div>
+                            <div class="hero-feature">
+                                <div class="feature-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1 3H5L7.68 14.39C7.77144 14.8504 8.02191 15.264 8.38755 15.5583C8.75318 15.8526 9.2107 16.009 9.68 16H19.4C19.8693 16.009 20.3268 15.8526 20.6925 15.5583C21.0581 15.264 21.3086 14.8504 21.4 14.39L23 6H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <circle cx="7" cy="19" r="2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <circle cx="17" cy="19" r="2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M3 3H1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <span class="feature-text">Доставка по всей России</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -74,9 +130,50 @@
     <!-- Product Catalogs Section -->
     <section class="catalogs" id="catalogs">
         <div class="container">
-            <h2 class="section-title">КАТАЛОГ SML ПРОДУКЦИИ</h2>
-            <div class="catalog-grid">
-                <!-- Main Categories -->
+            <h2 class="section-title">КАТАЛОГ ПРОДУКЦИИ</h2>
+
+            <!-- Engineering Systems -->
+            <div class="systems-grid">
+                <div class="system-card">
+                    <div class="system-image">
+                        <img src="images/pipes/sml-pipes-main.png" alt="SML система" class="system-main-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="system-placeholder" style="display: none;">SML СИСТЕМА</div>
+                    </div>
+                    <div class="system-content">
+                        <h3 class="system-title">SML СИСТЕМА</h3>
+                        <p class="system-description">Чугунные трубы и фасонные части для внутренней канализации. Полностью соответствует европейскому стандарту EN 877. Широкий ассортимент элементов для создания надежных инженерных систем.</p>
+                        <div class="system-features">
+                            <span class="system-feature">Трубы и фитинги</span>
+                            <span class="system-feature">Широкий размерный ряд</span>
+                            <span class="system-feature">Высокая надежность</span>
+                        </div>
+                        <button class="system-button" onclick="scrollToSML()">Посмотреть каталог SML</button>
+                    </div>
+                </div>
+
+                <div class="system-card">
+                    <div class="system-image">
+                        <img src="images/groove-lock/groovelock-main.svg" alt="Groovelock система" class="system-main-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="system-placeholder" style="display: none;">GROOVELOCK СИСТЕМА</div>
+                    </div>
+                    <div class="system-content">
+                        <h3 class="system-title">GROOVELOCK СИСТЕМА</h3>
+                        <p class="system-description">Современные быстросборные соединители для надежной фиксации труб и фитингов. Инновационная технология соединения без резьбы и сварки. Быстрая установка и высокая герметичность.</p>
+                        <div class="system-features">
+                            <span class="system-feature">Быстросборные соединители</span>
+                            <span class="system-feature">Надежная фиксация</span>
+                            <span class="system-feature">Простая установка</span>
+                        </div>
+                        <button class="system-button" onclick="scrollToGroovelock()">Посмотреть каталог Groovelock</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SML System Components -->
+            <div id="sml-catalog" class="system-components-section">
+                <h3 class="system-components-title">SML СИСТЕМА - КОМПЛЕКТУЮЩИЕ</h3>
+                <div class="catalog-grid">
+                    <!-- Main Categories -->
                 <a href="sml-pipes.html" class="catalog-card">
                     <div class="catalog-image">
                         <img src="images/pipes/sml-pipes-main.png" alt="Трубы SML" class="catalog-main-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -245,6 +342,22 @@
                         <button class="catalog-button secondary" onclick="event.preventDefault(); downloadCatalog()">Получить каталог</button>
                     </div>
                 </a>
+                </div>
+            </div>
+
+            <!-- Groovelock System Components -->
+            <div id="groovelock-catalog" class="system-components-section">
+                <h3 class="system-components-title">GROOVELOCK СИСТЕМА - СОЕДИНИТЕЛИ</h3>
+                <div class="catalog-grid">
+                    <!-- Groovelock products will be added here -->
+                    <div class="coming-soon-card">
+                        <div class="coming-soon-content">
+                            <h3>Каталог Groovelock в разработке</h3>
+                            <p>Современные быстросборные соединители для систем канализации. Каталог продуктов Groovelock будет доступен в ближайшее время.</p>
+                            <button class="catalog-button" onclick="downloadCatalog()">Получить предварительную информацию</button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -252,16 +365,18 @@
     <!-- About Section -->
     <section class="about" id="about">
         <div class="container">
-            <h2 class="section-title">О продукции SML</h2>
+            <h2 class="section-title">О наших инженерных системах</h2>
             <div class="about-content">
-                <p>Торговый дом «ЭНЭКО» — это динамично развивающаяся компания, которая осуществляет поставки чугунных SML труб под собственной торговой маркой, фитингов и других комплектующих, необходимых в канализации.</p>
-                
+                <p>Торговый дом «ЭНЕКО» — ведущий поставщик инженерных систем канализации для строительных компаний и оптовых покупателей. Мы предлагаем две проверенные системы: традиционные чугунные трубы и фитинги SML, а также современные быстросборные соединители Groovelock.</p>
+
                 <div class="company-advantages">
                     <h3 class="subsection-title">НАШИ ПРЕИМУЩЕСТВА:</h3>
                     <ul class="advantages-list">
                         <li>прямая поставка от завода-производителя;</li>
                         <li>качество продукции полностью соответствует европейскому стандарту EN 877;</li>
-                        <li>продукция сертифицирована, что подтверждается декларациями о соответствии качества.</li>
+                        <li>продукция сертифицирована, что подтверждается декларациями о соответствии качества;</li>
+                        <li>комплексные решения для инженерных систем канализации;</li>
+                        <li>техническая поддержка и консультации для проектов любой сложности.</li>
                     </ul>
                 </div>
 
@@ -390,3 +505,5 @@
     </script>
 </body>
 </html>
+
+
